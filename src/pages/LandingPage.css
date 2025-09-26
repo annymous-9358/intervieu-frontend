@@ -1,0 +1,215 @@
+/* Landing Page - Optimized */
+.landing-page {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, 5vw);
+  contain: layout style paint;
+}
+
+.landing-container {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Brand Badge */
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #6366F1;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: clamp(0.75rem, 2vw, 0.875rem);
+  font-weight: 600;
+  margin-bottom: clamp(24px, 6vw, 40px);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
+}
+
+.badge-icon {
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+/* Typography */
+.main-title {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.main-subtitle {
+  font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+  color: #6B7280;
+  margin: 0 0 clamp(32px, 8vw, 48px) 0;
+  line-height: 1.5;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Role Cards */
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: clamp(16px, 4vw, 24px);
+  margin-bottom: clamp(24px, 6vw, 32px);
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.role-card {
+  background: #ffffff;
+  border: 2px solid #E5E7EB;
+  border-radius: 12px;
+  padding: clamp(20px, 5vw, 28px) clamp(16px, 4vw, 24px);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  min-height: 120px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  will-change: transform;
+}
+
+.role-card:hover {
+  border-color: #a855f7;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.1);
+}
+
+.role-card.selected {
+  border-color: #6366F1;
+  background: linear-gradient(135deg, #f8faff 0%, #f0f4ff 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+}
+
+.role-card.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #6366F1;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.role-title {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.role-description {
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  color: #6B7280;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Continue Button */
+.continue-btn {
+  background: #6366F1;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: clamp(12px, 3vw, 16px) clamp(24px, 6vw, 40px);
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 120px;
+  min-height: 48px;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+  will-change: transform;
+}
+
+.continue-btn:hover:not(.disabled) {
+  background: #5856EB;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+}
+
+.continue-btn:active:not(.disabled) {
+  transform: translateY(0);
+}
+
+.continue-btn.disabled {
+  background: #D1D5DB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Focus states for accessibility */
+.role-card:focus-visible {
+  outline: 2px solid #6366F1;
+  outline-offset: 2px;
+}
+
+.continue-btn:focus-visible {
+  outline: 2px solid #6366F1;
+  outline-offset: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .role-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .role-card {
+    min-height: 100px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .role-card,
+  .continue-btn {
+    transition: none;
+  }
+  
+  .role-card:hover,
+  .role-card.selected {
+    transform: none;
+  }
+  
+  .continue-btn:hover:not(.disabled) {
+    transform: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .role-card {
+    border-width: 3px;
+  }
+  
+  .role-card.selected {
+    border-color: #000000;
+    background: #ffffff;
+  }
+}
